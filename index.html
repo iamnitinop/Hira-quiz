@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HIRA Fragrance Finder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background: #fcefe6;
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      color: #2c3a3a;
+    }
+    .container {
+      max-width: 400px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 8px 40px #d2aa8f44;
+      overflow: hidden;
+      border: 1px solid #eddcd2;
+    }
+    header {
+      background: #668882;
+      text-align: center;
+      padding: 36px 16px 24px 16px;
+    }
+    .brand-img {
+      width: 130px;
+      filter: brightness(1.1);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 2rem;
+      margin: 12px 0 8px 0;
+      color: #fff;
+    }
+    .subtitle {
+      color: #e8c8a7;
+      font-size: 1.1rem;
+    }
+    #quiz {
+      padding: 32px 24px;
+    }
+    .question {
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+      color: #525151;
+    }
+    .options {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .option-btn {
+      background: #f8dfd2;
+      color: #2c3a3a;
+      border: 1px solid #e2c8bc;
+      border-radius: 12px;
+      font-size: 1.08rem;
+      padding: 12px 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+    .option-btn:hover, .option-btn.selected {
+      background: #e8c8a7;
+    }
+    .next-btn, .restart-btn {
+      background: #668882;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 1.05rem;
+      padding: 9px 20px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .result-section {
+      text-align: center;
+      padding: 32px 10px;
+    }
+    .result-img {
+      width: 70px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    .result-title {
+      font-size: 1.25rem;
+      color: #7a5b46;
+      margin-bottom: 7px;
+    }
+    .result-desc {
+      color: #634e3f;
+      font-size: 1rem;
+    }
+    .footer-text {
+      background: #fcefe6;
+      color: #b49785;
+      text-align: center;
+      padding: 16px 0;
+      font-size: 1rem;
+    }
+    .email-capture {
+      text-align: center;
+      padding: 20px 10px;
+    }
+    .email-capture p {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      color: #525151;
+    }
+    .email-capture input[type="email"] {
+      padding: 12px 14px;
+      width: 80%;
+      max-width: 280px;
+      border: 2px solid #e2c8bc;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-family: 'Cormorant Garamond', serif;
+      margin-bottom: 16px;
+    }
+    .email-capture input[type="email"]:focus {
+      outline: none;
+      border-color: #668882;
+      box-shadow: 0 0 5px #668882aa;
+    }
+    .email-capture button {
+      background: #668882;
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      padding: 12px 24px;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .email-capture button:hover {
+      background: #597468;
+    }
+    @media(max-width: 600px) {
+      .container {
+        max-width: 98vw;
+        margin: 10px 1vw;
+        border-radius: 14px;
+      }
+      header {
+        padding: 22px 8px 12px 8px;
+      }
+      h1 {
+        font-size: 1.2rem;
+        margin: 10px 0 5px 0;
+      }
+      .subtitle {
+        font-size: 0.92rem;
+      }
+      #quiz {
+        padding: 18px 6vw;
+      }
+      .question {
+        font-size: 1.05rem;
+        margin-bottom: 14px;
+      }
+      .option-btn, .next-btn, .restart-btn {
+        font-size: 1rem;
+        padding: 10px 10px;
+      }
+      .result-img {
+        width: 52px;
+        margin-bottom: 10px;
+      }
+    }
+    @media(max-width: 380px) {
+      .container {
+        padding: 0;
+      }
+      #quiz {
+        padding: 12px 2vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="https://hirafragrances.com/cdn/shop/files/b66218e8-6baa-43d9-8231-7404fd737081_089de1b4-0950-4f19-b0ae-323d1731d52e.png?v=1738095660&width=290" alt="HIRA Logo" class="brand-img" />
+      <h1>Find Your Scent Story</h1>
+      <p class="subtitle">Discover the art of fragrance</p>
+    </header>
+    <main id="quiz"></main>
+    <footer>
+      <p class="footer-text">Scents are stories. What’s yours?</p>
+    </footer>
+  </div>
+  <script>
+    const questions = [
+      { question: "What is your gender?", options: ["Male", "Female", "Other"] },
+      { question: "What is your age group?", options: ["Under 18", "18-24", "25-34", "35-44", "45+"] },
+      { question: "How do you want your fragrance to make you feel?", options: ["Confident", "Romantic", "Energized", "Fresh"] },
+      { question: "Which environment are you most drawn to?", options: ["Beach / Ocean", "Garden / Blossoms", "Mountain / Forest", "Cafe / Cozy Spaces"] },
+      { question: "Pick your ideal vibe for daily wear:", options: ["Clean & aquatic", "Delicate & elegant", "Warm & spicy", "Light & breezy"] }
+    ];
+
+    const results = [
+      { title: "Dive Club", desc: "A perfect blend of fresh, cool, and beachy vibes—a go-to for casual nights out.", img: "image.jpg" },
+      { title: "Love Letter", desc: "Soft, elegant, and always leaves a lasting impression—everything romantic in a bottle.", img: "image.jpg" },
+      { title: "Silk Robe", desc: "Delicate and graceful, this perfume is your daily go-to for subtle refreshment.", img: "image.jpg" },
+      { title: "Summer Afternoon", desc: "Light, breezy scent that keeps you feeling fresh all day—your favorite new staple.", img: "image.jpg" }
+    ];
+
+    const answerMapping = [
+      [0, 1, 2, 3], // Gender (fallback)
+      [0, 1, 2, 3, 3], // Age (fallback)
+      [0, 1, 2, 3], // Feel
+      [0, 1, 2, 3], // Environment
+      [0, 1, 2, 3]  // Vibe
+    ];
+
+    let current = 0;
+    let selections = [];
+    let emailProvided = false;
+    const quizEl = document.getElementById('quiz');
+
+    function renderQuestion(qIdx) {
+      quizEl.innerHTML = '';
+      const q = questions[qIdx];
+      const qDiv = document.createElement('div');
+      qDiv.className = 'question';
+      qDiv.textContent = q.question;
+      quizEl.appendChild(qDiv);
+
+      const optsDiv = document.createElement('div');
+      optsDiv.className = 'options';
+
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selections[qIdx] = i;
+        };
+        optsDiv.appendChild(btn);
+      });
+      quizEl.appendChild(optsDiv);
+
+      const nextBtn = document.createElement('button');
+      nextBtn.className = 'next-btn';
+      nextBtn.textContent = (qIdx === questions.length - 1 ? 'Next' : 'Next');
+      nextBtn.onclick = () => {
+        if (selections[qIdx] === undefined) {
+          alert('Please choose an option!');
+          return;
+        }
+        if (qIdx < questions.length - 1) {
+          current++;
+          renderQuestion(current);
+        } else {
+          if (!emailProvided) {
+            showEmailCapture();
+          } else {
+            showResult();
+          }
+        }
+      };
+      quizEl.appendChild(nextBtn);
+    }
+
+    function showEmailCapture() {
+      quizEl.innerHTML = '';
+      const div = document.createElement('div');
+      div.className = 'email-capture';
+      div.innerHTML = `
+        <p>Get 15% off if you provide your email</p>
+        <input type="email" id="emailInput" placeholder="Enter your email" required />
+        <br/>
+        <button id="submitEmailBtn" disabled>Submit</button>
+        <p id="emailMessage" style="color:red; font-size: 0.9rem;"></p>
+      `;
+      quizEl.appendChild(div);
+
+      const emailInput = document.getElementById('emailInput');
+      const submitBtn = document.getElementById('submitEmailBtn');
+      const emailMsg = document.getElementById('emailMessage');
+
+      emailInput.addEventListener('input', () => {
+        const email = emailInput.value.trim();
+        const valid = validateEmail(email);
+        submitBtn.disabled = !valid;
+        emailMsg.textContent = valid ? '' : 'Please enter a valid email address';
+      });
+
+      submitBtn.onclick = () => {
+        const email = emailInput.value.trim();
+        if (validateEmail(email)) {
+          emailProvided = true;
+          // Mailing list integration here if needed
+          showResult();
+        } else {
+          emailMsg.textContent = 'Invalid email address';
+        }
+      };
+    }
+
+    function validateEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function showResult() {
+      quizEl.innerHTML = '';
+      // Calculate scent result based on fragrance questions (exclude gender and age)
+      const fragranceAnswers = selections.slice(2);
+      const score = fragranceAnswers.map((ans, idx) => answerMapping[idx + 2][ans]);
+      const freq = [0,0,0,0];
+      score.forEach(s => freq[s]++);
+      const top = freq.indexOf(Math.max(...freq));
+      const result = results[top];
+
+      const resDiv = document.createElement('div');
+      resDiv.className = 'result-section';
+      resDiv.innerHTML = `
+        <img src="${result.img}" alt="${result.title}" class="result-img" />
+        <div class="result-title">${result.title}</div>
+        <div class="result-desc">${result.desc}</div>
+        <button class="restart-btn">Restart Quiz</button>
+      `;
+      quizEl.appendChild(resDiv);
+
+      document.querySelector('.restart-btn').onclick = () => {
+        current = 0;
+        selections = [];
+        emailProvided = false;
+        renderQuestion(current);
+      };
+    }
+
+    window.onload = () => {
+      renderQuestion(current);
+    };
+  </script>
+</body>
+</html>
